@@ -4,16 +4,17 @@ A configurable BepInEx plugin engine that removes real-time overlay **filter lay
 
 ClarityKit does not modify any game asset. It works purely at runtime: it scans the live scene for objects/materials matching configurable keywords, then either hides those objects or neutralizes their pixelation shader parameters. It relies only on stable `UnityEngine` core types, so the same approach generalizes across many games.
 
-> **Scope**: effective only when the effect is a **runtime overlay or shader** (no image reconstruction needed). Effects baked directly into source textures are out of scope.
+> **Scope**: ClarityKit targets runtime effects that can be changed through scene objects or shader parameters. It cannot remove effects baked into source textures.
 
 ## Compatibility
 
 **Works when:**
 - The game is built with **Unity** — either the **Mono** or **IL2CPP** scripting backend
-- The effect is applied at **runtime** as a separate overlay layer or a pixelation **shader** (rendered on top of the underlying content)
+- The effect comes from an overlay GameObject that can be hidden or a material with an adjustable pixelation shader parameter
 
 **Won't help when:**
-- The effect is **baked into the source textures** — recovering that would need AI inpainting, which this tool does not do
+- The effect is **baked into the source textures**
+- The effect is added directly by a custom Unity Render Graph pass and does not expose a scene object or shader parameter that ClarityKit can change
 - The game isn't Unity, or its code is heavily obfuscated / its assets are encrypted
 - *(IL2CPP only)* you can't run the game at least once to let BepInEx generate the `interop` assemblies
 
@@ -94,10 +95,10 @@ After the first launch, edit `BepInEx/config/com.clarity.kit.*.cfg`:
 - .NET SDK (for `dotnet build`)
 - BepInEx already installed in the target game (5.x for Mono, 6.x for IL2CPP)
 
-## 许可与商业授权
+## License and commercial licensing
 
-个人与公司可免费用于合法内部工作；免费分发须保留署名和许可并标识修改版。对外售卖、集成进收费产品或提供以软件功能为直接收费内容的服务，须另行取得书面商业授权。
+Individuals and companies may use ClarityKit for lawful internal work at no charge. Free redistribution must preserve attribution and the license, and modified versions must be identified as such. Selling the software, integrating it into a paid product, or offering a service that charges directly for its functionality requires separate written commercial authorization.
 
-完整条款见 [LICENSE](LICENSE)，版权、第三方例外和旧版 MIT 权利见 [NOTICE](NOTICE)。这是自定义源码可用许可，不是 MIT 或 OSI 开源许可；此前合法取得的 MIT 版本及内容仍享有原许可权利。商业授权请通过本官方仓库联系维护者。
+See [LICENSE](LICENSE) for the full terms and [NOTICE](NOTICE) for copyright information, third-party exceptions, and rights under the earlier MIT license. The current license is a custom source-available license, not the MIT License or an OSI-approved open-source license. Earlier MIT-licensed versions and content that were lawfully obtained retain their original license rights. For commercial licensing, contact the maintainers through this official repository.
 
-BepInEx、Harmony、Unity 和游戏程序集仍适用各自许可。本项目不分发游戏文件或 IL2CPP `interop` 程序集，也不因此取得它们的重新授权权利。
+BepInEx, Harmony, Unity, and game assemblies remain subject to their respective licenses. This project does not distribute game files or IL2CPP `interop` assemblies and does not acquire the right to relicense them.
